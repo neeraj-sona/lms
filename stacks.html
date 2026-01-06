@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>makBig - Learning Stacks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-indigo-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="admin.html" class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-graduation-cap text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">makBig Admin</span>
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button type="button" onclick="window.location.href='admin.html'"
+                        class="text-indigo-200 hover:text-white">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">Learning Stacks</h1>
+            <div class="flex space-x-4">
+                <a href="create_stack.html"
+                    class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Create New Stack
+                </a>
+                <a href="admin.html" class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Grid of Stacks -->
+        <div id="stacks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Content -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const API_URL = 'http://localhost:3000/api/admin';
+            const grid = document.getElementById('stacks-grid');
+
+            async function loadStacks() {
+                try {
+                    const res = await fetch(`${API_URL}/stacks`);
+                    if (!res.ok) throw new Error('Failed to fetch stacks');
+                    const data = await res.json();
+
+                    if (data.length === 0) {
+                        grid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">No learning stacks found.</div>';
+                        return;
+                    }
+
+                    grid.innerHTML = data.map(stack => `
+                         <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow p-6 border border-gray-100">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-gray-800">${stack.name}</h3>
+                                <span class="px-2 py-1 text-xs rounded-full ${stack.status === 'Active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                                    ${stack.status}
+                                </span>
+                            </div>
+                             <div class="space-y-3 mb-6">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Coordinators</span>
+                                    <span class="font-medium text-gray-900">${stack.coordinator_count || 0}</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Students</span>
+                                    <span class="font-medium text-gray-900">${stack.student_count || 0}</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Modules</span>
+                                    <span class="font-medium text-gray-900">${stack.module_count || 0}</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3 pt-4 border-t border-gray-100">
+                                <a href="create_stack.html?id=${stack.id}" class="flex-1 text-center px-4 py-2 bg-indigo-50 text-indigo-700 rounded hover:bg-indigo-100 text-sm font-medium">
+                                    Manage
+                                </a>
+                                <button onclick="alert('View feature coming soon')" class="px-4 py-2 border border-gray-300 rounded hover:bg-gray-50 text-gray-700 text-sm">
+                                    View
+                                </button>
+                            </div>
+                        </div>
+                     `).join('');
+
+                } catch (err) {
+                    console.error(err);
+                    grid.innerHTML = '<div class="col-span-full text-center text-red-500 py-10">Error loading stacks.</div>';
+                }
+            }
+
+            loadStacks();
+        });
+    </script>
+</body>
+
+</html>

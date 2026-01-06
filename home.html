@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>makBig - Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-indigo-700 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-code text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">makBig</span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium bg-indigo-900">Dashboard</a>
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600">Modules</a>
+                            <a href="#"
+                                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600">Materials</a>
+                            <a href="/chat"
+                                class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600">Community</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <a href="/chat"
+                            class="p-2 rounded-full text-indigo-200 hover:text-white focus:outline-none relative">
+                            <i class="fas fa-comment-dots text-xl"></i>
+                            <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+                        </a>
+                        <div class="ml-3 relative">
+                            <div class="flex items-center">
+                                <img class="h-8 w-8 rounded-full"
+                                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                    alt="">
+                                <span class="ml-2 text-sm font-medium">John Doe</span>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-btn"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-indigo-200 hover:text-white hover:bg-indigo-600 focus:outline-none"
+                        aria-controls="mobile-menu" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium bg-indigo-900 text-white">Dashboard</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-600">Modules</a>
+                <a href="#"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-600">Materials</a>
+                <a href="/chat"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-600">Community</a>
+            </div>
+            <div class="pt-4 pb-3 border-t border-indigo-800">
+                <div class="flex items-center px-5">
+                    <div class="flex-shrink-0">
+                        <img class="h-10 w-10 rounded-full"
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                            alt="">
+                    </div>
+                    <div class="ml-3">
+                        <div class="text-base font-medium leading-none text-white">John Doe</div>
+                        <div class="text-sm font-medium leading-none text-indigo-300 mt-1">student@makbig.edu</div>
+                    </div>
+                    <button
+                        class="ml-auto flex-shrink-0 p-1 rounded-full text-indigo-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-indigo-800 focus:ring-white">
+                        <span class="sr-only">View notifications</span>
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col md:flex-row gap-6">
+            <!-- Left Sidebar -->
+            <div class="w-full md:w-1/4 space-y-6">
+                <!-- User Profile Card -->
+                <div class="bg-white rounded-lg shadow p-4">
+                    <div class="flex flex-col items-center">
+                        <img class="h-24 w-24 rounded-full mb-4"
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                            alt="Profile">
+                        <h3 class="text-lg font-medium">John Doe</h3>
+                        <p class="text-gray-500 text-sm">Student</p>
+                        <div class="mt-4 flex space-x-2">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Active</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Week 3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Tracker -->
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-medium mb-3 flex items-center">
+                        <i class="fas fa-clock text-indigo-600 mr-2"></i>
+                        Study Tracker
+                    </h3>
+                    <div class="mb-2 flex justify-between text-sm">
+                        <span>Weekly Goal (5 hrs)</span>
+                        <span>3.2/5 hrs</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 64%"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Idle detection active</p>
+                </div>
+
+                <!-- Quick Help Section -->
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-medium mb-3 flex items-center">
+                        <i class="fas fa-headset text-indigo-600 mr-2"></i>
+                        Quick Help
+                    </h3>
+                    <div class="space-y-3">
+                        <button
+                            class="w-full flex items-center justify-between px-3 py-2 bg-indigo-50 rounded-lg hover:bg-indigo-100">
+                            <span class="text-sm font-medium">Schedule Urgent Review</span>
+                            <i class="fas fa-calendar-plus text-indigo-600"></i>
+                        </button>
+                        <button
+                            class="w-full flex items-center justify-between px-3 py-2 bg-indigo-50 rounded-lg hover:bg-indigo-100">
+                            <span class="text-sm font-medium">Request Doubt Session</span>
+                            <i class="fas fa-question-circle text-indigo-600"></i>
+                        </button>
+                        <button
+                            class="w-full flex items-center justify-between px-3 py-2 bg-indigo-50 rounded-lg hover:bg-indigo-100">
+                            <span class="text-sm font-medium">Report Issue</span>
+                            <i class="fas fa-exclamation-circle text-indigo-600"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Badges -->
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-medium mb-3 flex items-center">
+                        <i class="fas fa-award text-indigo-600 mr-2"></i>
+                        Your Badges
+                    </h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="flex flex-col items-center">
+                            <div class="bg-yellow-100 p-2 rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-medal text-yellow-500 text-xl"></i>
+                            </div>
+                            <p class="text-xs text-center mt-1">Module 1</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-100 p-2 rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-keyboard text-blue-500 text-xl"></i>
+                            </div>
+                            <p class="text-xs text-center mt-1">65 WPM</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-purple-100 p-2 rounded-full w-12 h-12 flex items-center justify-center">
+                                <i class="fas fa-comment-dots text-purple-500 text-xl"></i>
+                            </div>
+                            <p class="text-xs text-center mt-1">Speaker</p>
+                        </div>
+                    </div>
+                    <button class="mt-3 w-full text-sm text-indigo-600 hover:text-indigo-800">View all badges</button>
+                </div>
+            </div>
+
+            <!-- Main Dashboard -->
+            <div class="w-full md:w-3/4 space-y-6">
+                <!-- Current Module -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold">Current Module: JavaScript Fundamentals</h2>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-sm rounded-full">Week 3</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Progress</span>
+                            <span>4/6 tasks completed</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 66%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 border rounded-lg">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-check text-green-500"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h4 class="font-medium">Variables and Data Types</h4>
+                                <p class="text-sm text-gray-500">Completed 2 days ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-3 border rounded-lg">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-check text-green-500"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h4 class="font-medium">Functions</h4>
+                                <p class="text-sm text-gray-500">Completed yesterday</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-3 border rounded-lg bg-indigo-50">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                                <i class="fas fa-arrow-right text-indigo-500"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h4 class="font-medium">Arrays and Objects</h4>
+                                <p class="text-sm text-gray-500">Current task</p>
+                            </div>
+                            <button
+                                class="px-3 py-1 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700">Start</button>
+                        </div>
+
+                        <div class="flex items-center p-3 border rounded-lg opacity-50">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h4 class="font-medium">DOM Manipulation</h4>
+                                <p class="text-sm text-gray-500">Locked until current tasks are completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Materials Section -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-book-open text-indigo-600 mr-2"></i>
+                        Study Materials
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Current Module Materials -->
+                        <div class="border rounded-lg p-4">
+                            <h3 class="font-medium mb-3 text-indigo-700">JavaScript Fundamentals</h3>
+                            <div class="space-y-2">
+                                <a href="#" class="flex items-center p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <span>Variables and Scope Guide</span>
+                                </a>
+                                <a href="#" class="flex items-center p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-video text-blue-500 mr-3"></i>
+                                    <span>Functions Tutorial Video</span>
+                                </a>
+                                <a href="#" class="flex items-center p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-link text-green-500 mr-3"></i>
+                                    <span>Arrays Cheat Sheet</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Additional Resources -->
+                        <div class="border rounded-lg p-4">
+                            <h3 class="font-medium mb-3 text-indigo-700">Additional Resources</h3>
+                            <div class="space-y-2">
+                                <a href="#" class="flex items-center p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-globe text-purple-500 mr-3"></i>
+                                    <span>JavaScript Documentation</span>
+                                </a>
+                                <a href="#" class="flex items-center p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-laptop-code text-yellow-500 mr-3"></i>
+                                    <span>Interactive Code Exercises</span>
+                                </a>
+                                <a href="#" class="flex items-center p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-question-circle text-gray-500 mr-3"></i>
+                                    <span>FAQ for Current Module</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Chat Preview -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold flex items-center">
+                            <i class="fas fa-comments text-indigo-600 mr-2"></i>
+                            Community Chat
+                        </h2>
+                        <a href="/chat" class="text-indigo-600 hover:text-indigo-800 text-sm flex items-center">
+                            View Full Chat <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Popular Topics -->
+                        <div>
+                            <h3 class="font-medium mb-2 text-gray-700">Popular Topics Today</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">#functions</span>
+                                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">#arrays</span>
+                                <span
+                                    class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">#debugging</span>
+                                <span
+                                    class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">#best-practices</span>
+                            </div>
+                        </div>
+
+                        <!-- Recent Messages Preview -->
+                        <div class="border-t pt-4">
+                            <h3 class="font-medium mb-3 text-gray-700">Recent Discussions</h3>
+                            <div class="space-y-3">
+                                <div class="flex">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                                        class="h-8 w-8 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-baseline">
+                                            <p class="font-medium text-sm">Sarah Johnson</p>
+                                            <p class="text-xs text-gray-500 ml-2">10m ago</p>
+                                        </div>
+                                        <p class="text-sm">Has anyone completed the DOM manipulation task? I'm stuck on
+                                            event listeners...</p>
+                                        <div class="flex mt-1 space-x-3">
+                                            <button class="text-xs text-gray-500 hover:text-indigo-600">
+                                                <i class="far fa-comment mr-1"></i> 3 replies
+                                            </button>
+                                            <button class="text-xs text-gray-500 hover:text-indigo-600">
+                                                <i class="far fa-thumbs-up mr-1"></i> 5
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                                        class="h-8 w-8 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-baseline">
+                                            <p class="font-medium text-sm">Mike Chen</p>
+                                            <p class="text-xs text-gray-500 ml-2">25m ago</p>
+                                        </div>
+                                        <p class="text-sm">Just earned my Fast Type badge with 72 WPM! 🎉 Any tips for
+                                            getting to 80+?</p>
+                                        <div class="flex mt-1 space-x-3">
+                                            <button class="text-xs text-gray-500 hover:text-indigo-600">
+                                                <i class="far fa-comment mr-1"></i> 7 replies
+                                            </button>
+                                            <button class="text-xs text-gray-500 hover:text-indigo-600">
+                                                <i class="far fa-thumbs-up mr-1"></i> 12
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex">
+                                    <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                                        class="h-8 w-8 rounded-full mr-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-baseline">
+                                            <p class="font-medium text-sm">Priya Patel</p>
+                                            <p class="text-xs text-gray-500 ml-2">1h ago</p>
+                                        </div>
+                                        <p class="text-sm">Found this great resource on JavaScript closures that really
+                                            helped me understand the concept better: [link]</p>
+                                        <div class="flex mt-1 space-x-3">
+                                            <button class="text-xs text-gray-500 hover:text-indigo-600">
+                                                <i class="far fa-comment mr-1"></i> 2 replies
+                                            </button>
+                                            <button class="text-xs text-gray-500 hover:text-indigo-600">
+                                                <i class="far fa-thumbs-up mr-1"></i> 8
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple demo functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Load User Data
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                // Update sidebar name
+                const profileName = document.querySelector('.bg-white .text-lg.font-medium');
+                if (profileName) profileName.textContent = user.name;
+
+                // Update mobile menu info
+                const mobileName = document.querySelector('#mobile-menu .text-base.font-medium.leading-none');
+                if (mobileName) mobileName.textContent = user.name;
+                const mobileEmail = document.querySelector('#mobile-menu .text-sm.font-medium.leading-none.text-indigo-300');
+                if (mobileEmail) mobileEmail.textContent = user.email;
+
+                // Update Top Nav Name (Desktop)
+                const navName = document.querySelector('nav .ml-3 .text-sm.font-medium');
+                if (navName) navName.textContent = user.name;
+
+            } else {
+                // Optional: Redirect to login if strictly enforced
+                // window.location.href = 'login.html';
+            }
+
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                    btn.setAttribute('aria-expanded', !isExpanded);
+                    menu.classList.toggle('hidden');
+                });
+            }
+
+            // Chat icon notification
+            const chatIcon = document.querySelector('a[href="/chat"]');
+            if (chatIcon) {
+                setTimeout(() => {
+                    const notificationDot = chatIcon.querySelector('.absolute');
+                    if (notificationDot) {
+                        notificationDot.classList.remove('bg-red-500');
+                        notificationDot.classList.add('bg-gray-400');
+                    }
+                }, 3000);
+            }
+
+            // Badge hover effects
+            const badges = document.querySelectorAll('[class*="bg-"]:has(.fa-medal, .fa-keyboard, .fa-comment-dots)');
+            badges.forEach(badge => {
+                badge.addEventListener('mouseenter', function () {
+                    this.classList.add('transform', 'scale-110');
+                });
+                badge.addEventListener('mouseleave', function () {
+                    this.classList.remove('transform', 'scale-110');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

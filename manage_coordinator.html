@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>makBig - Manage Coordinator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-indigo-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="admin.html" class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-graduation-cap text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">makBig Admin</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-6">
+            <a href="admin.html" class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 id="page-title" class="text-2xl font-bold mb-6 text-gray-800">Add Academic Coordinator</h1>
+
+            <form id="coordinator-form" class="space-y-6">
+                <input type="hidden" id="coordinator-id">
+
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="name" name="name" required
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label for="stack" class="block text-sm font-medium text-gray-700">Assigned Stack</label>
+                    <!-- In a real app this would be a dynamic select element fetched from API -->
+                    <input type="text" id="stack" name="stack" placeholder="e.g. Web Development"
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
+                    <select id="status" name="status"
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="Active">Active</option>
+                        <option value="On Leave">On Leave</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end pt-4">
+                    <button type="button" onclick="window.location.href='admin.html'"
+                        class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 mr-3">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Save Coordinator
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const API_URL = 'http://localhost:3000/api/admin';
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            const form = document.getElementById('coordinator-form');
+            const pageTitle = document.getElementById('page-title');
+
+            // If ID exists, we are in Edit mode
+            if (id) {
+                pageTitle.textContent = 'Edit Academic Coordinator';
+                document.getElementById('coordinator-id').value = id;
+
+                // Fetch existing data
+                try {
+                    // We need a specific GET endpoint or just filter from the list for now if lazy
+                    // But good practice is a GET specific. I'll use list filter for MVP speed if GET /:id not there
+                    // Or I can add GET /coordinators/:id too. 
+                    // Let's assume I'll add GET /coordinators/:id or just fetch all and find. 
+                    // Fetching all is easier for MVP without adding another endpoint immediately.
+                    const res = await fetch(`${API_URL}/coordinators`);
+                    const data = await res.json();
+                    const coordinator = data.find(c => c.id == id);
+
+                    if (coordinator) {
+                        document.getElementById('name').value = coordinator.name;
+                        document.getElementById('email').value = coordinator.email;
+                        document.getElementById('stack').value = coordinator.stack || '';
+                        document.getElementById('status').value = coordinator.status || 'Active';
+                    }
+                } catch (err) {
+                    console.error("Error loading coordinator", err);
+                }
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    stack: document.getElementById('stack').value,
+                    status: document.getElementById('status').value
+                };
+
+                const method = id ? 'PUT' : 'POST';
+                const endpoint = id ? `${API_URL}/coordinators/${id}` : `${API_URL}/coordinators`;
+
+                try {
+                    const res = await fetch(endpoint, {
+                        method: method,
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (res.ok) {
+                        alert(`Coordinator ${id ? 'updated' : 'created'} successfully!`);
+                        window.location.href = 'admin.html';
+                    } else {
+                        const err = await res.json();
+                        alert('Error: ' + (err.error || 'Failed to save'));
+                    }
+                } catch (error) {
+                    console.error('Error saving coordinator:', error);
+                    alert('An error occurred while saving.');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
